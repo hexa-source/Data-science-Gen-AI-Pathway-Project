@@ -1,4 +1,4 @@
-
+import os
 import torch
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from torch import nn
