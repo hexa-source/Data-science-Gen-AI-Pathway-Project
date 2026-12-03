@@ -1,0 +1,1353 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWLIX Shell - Core and System Commands</title>
+
+<style>
+:root {
+    --primary: #172554;
+    --secondary: #2563eb;
+    --accent: #0f766e;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe2ea;
+    --code-bg: #111827;
+    --code-text: #e5e7eb;
+    --warning-bg: #fff7ed;
+    --warning-border: #f97316;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #1d4ed8);
+    color: white;
+    padding: 55px 25px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0 0 12px;
+}
+
+header p {
+    max-width: 750px;
+    color: #dbeafe;
+    margin: 8px 0;
+}
+
+.version {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 12px;
+    border: 1px solid #93c5fd;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 25px;
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 0 22px;
+}
+
+.sidebar {
+    align-self: start;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.sidebar h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 22px 0 8px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 6px 8px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #eff6ff;
+    color: var(--secondary);
+}
+
+main {
+    min-width: 0;
+}
+
+.intro,
+.command,
+.part-heading {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.part-heading {
+    background: #eff6ff;
+    border-left: 5px solid var(--secondary);
+}
+
+.part-heading h2 {
+    margin: 0 0 8px;
+    color: var(--primary);
+}
+
+.command {
+    scroll-margin-top: 20px;
+}
+
+.command h2 {
+    color: var(--primary);
+    font-size: 1.65rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.command-number {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.command h3 {
+    font-size: 1.05rem;
+    margin: 24px 0 8px;
+    color: #334155;
+}
+
+.command p {
+    margin: 8px 0 12px;
+}
+
+.syntax {
+    background: #eff6ff;
+    border-left: 4px solid var(--secondary);
+    padding: 13px 16px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 17px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+p code, li code, td code {
+    background: #eaf0f8;
+    color: #1d4ed8;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 0.93rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.note {
+    background: #f0fdfa;
+    border-left: 4px solid var(--accent);
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.warning {
+    background: var(--warning-bg);
+    border-left: 4px solid var(--warning-border);
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.back-top {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+        max-height: none;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .layout {
+        display: block;
+        max-width: 100%;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .command, .intro, .part-heading {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <div class="header-content">
+        <h1>OWLIX Shell</h1>
+        <p>Core and System Commands Reference Manual</p>
+        <p>
+            A practical guide to navigating files, managing directories,
+            inspecting text, manipulating files, and working with the
+            operating system through the OWLIX computational shell.
+        </p>
+        <span class="version">Core Commands · System Commands</span>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Contents</h2>
+
+    <h3>Introduction</h3>
+    <a href="#overview">About this manual</a>
+    <a href="#conventions">Command conventions</a>
+
+    <h3>Part I — Core Commands</h3>
+    <a href="#cp">1. cp</a>
+    <a href="#mv">2. mv</a>
+    <a href="#cd">3. cd</a>
+    <a href="#mkdir">4. mkdir</a>
+    <a href="#explorer">5. explorer</a>
+    <a href="#rm">6. rm</a>
+    <a href="#tree">7. tree</a>
+    <a href="#ls">8. ls</a>
+    <a href="#touch">9. touch</a>
+    <a href="#nano">10. nano</a>
+    <a href="#cat">11. cat</a>
+    <a href="#less">12. less</a>
+    <a href="#head">13. head</a>
+    <a href="#tail">14. tail</a>
+    <a href="#wc">15. wc</a>
+    <a href="#diff">16. diff</a>
+    <a href="#sort">17. sort</a>
+    <a href="#uniq">18. uniq</a>
+    <a href="#cut">19. cut</a>
+    <a href="#echo">20. echo</a>
+
+    <h3>Part II — System Commands</h3>
+    <a href="#whoami">21. whoami</a>
+    <a href="#uname">22. uname</a>
+    <a href="#chmod">23. chmod</a>
+    <a href="#history">24. history</a>
+</aside>
+
+<main>
+
+<section class="intro" id="overview">
+    <h2>About this manual</h2>
+
+    <p>
+        This manual documents the Core and System commands available in
+        the OWLIX Shell. It is intended for researchers, students,
+        statisticians, data scientists, and software engineers who want
+        to understand how to interact with their computing environment
+        through a command-line interface.
+    </p>
+
+    <p>
+        Core commands provide everyday file and directory operations.
+        System commands provide information about the user, operating
+        system, file permissions, and command history.
+    </p>
+
+    <div class="note">
+        <strong>Important:</strong>
+        OWLIX commands are inspired by familiar Unix/Linux commands.
+        They are implemented as part of the OWLIX shell and should not
+        automatically be assumed to support every option available in
+        GNU/Linux or other Unix implementations. The OWLIX implementation
+        is the authority on supported behaviour.
+    </div>
+</section>
+
+<section class="intro" id="conventions">
+    <h2>Command conventions</h2>
+
+    <table>
+        <tr>
+            <th>Notation</th>
+            <th>Meaning</th>
+        </tr>
+        <tr>
+            <td><code>COMMAND</code></td>
+            <td>The command name.</td>
+        </tr>
+        <tr>
+            <td><code>OPTIONS</code></td>
+            <td>Optional instructions that modify command behaviour.</td>
+        </tr>
+        <tr>
+            <td><code>SOURCE</code></td>
+            <td>The file or directory being operated on.</td>
+        </tr>
+        <tr>
+            <td><code>DESTINATION</code></td>
+            <td>The location where a file or directory is copied or moved.</td>
+        </tr>
+        <tr>
+            <td><code>PATH</code></td>
+            <td>A file or directory location.</td>
+        </tr>
+        <tr>
+            <td><code>N</code></td>
+            <td>A numeric value supplied by the user.</td>
+        </tr>
+    </table>
+
+    <p>
+        Text written inside square brackets, such as
+        <code>[OPTIONS]</code>, represents an optional argument in a
+        syntax description. Replace placeholders with actual values
+        when executing commands.
+    </p>
+</section>
+
+<div class="part-heading">
+    <h2>Part I — Core Commands</h2>
+    <p>
+        Core commands are used for file management, directory navigation,
+        text inspection, and basic text-file operations.
+    </p>
+</div>
+
+<!-- 1. CP -->
+<section class="command" id="cp">
+    <span class="command-number">Command 01</span>
+    <h2>cp — Copy Files and Directories</h2>
+
+    <p>
+        The <code>cp</code> command copies files or directories from
+        one location to another. The original source remains in its
+        original location after a successful copy.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">cp [OPTIONS] SOURCE DESTINATION</div>
+
+    <h3>Options</h3>
+    <table>
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr>
+            <td><code>-r</code></td>
+            <td>Copies directories recursively, including their contents.</td>
+        </tr>
+        <tr>
+            <td><code>-R</code></td>
+            <td>Performs recursive directory copying.</td>
+        </tr>
+        <tr>
+            <td><code>-i</code></td>
+            <td>Asks for confirmation before overwriting an existing destination.</td>
+        </tr>
+        <tr>
+            <td><code>-f</code></td>
+            <td>Forces copying where supported by the implementation.</td>
+        </tr>
+        <tr>
+            <td><code>-n</code></td>
+            <td>Prevents overwriting an existing destination.</td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code># Copy a file
+cp report.csv backup.csv
+
+# Copy a file into another directory
+cp report.csv datasets/report.csv
+
+# Copy a directory recursively
+cp -r project project_backup
+
+# Ask before overwriting
+cp -i report.csv backup.csv
+
+# Do not overwrite an existing destination
+cp -n report.csv backup.csv</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        OWLIX provides simplified copying behaviour. The implementation
+        includes safeguards against copying a directory into itself and
+        copying a file onto itself. Do not assume that every behaviour
+        of the GNU/Linux <code>cp</code> utility is supported.
+    </div>
+</section>
+
+<!-- 2. MV -->
+<section class="command" id="mv">
+    <span class="command-number">Command 02</span>
+    <h2>mv — Move or Rename Files and Directories</h2>
+
+    <p>
+        The <code>mv</code> command moves a file or directory from one
+        location to another. It can also be used to rename a file or
+        directory.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">mv SOURCE DESTINATION</div>
+
+    <h3>Examples</h3>
+    <pre><code># Rename a file
+mv old_name.csv new_name.csv
+
+# Move a file into another directory
+mv report.csv documents/
+
+# Move a directory
+mv project archive/project</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        The exact option support for <code>mv</code> depends on the
+        OWLIX implementation. The examples above demonstrate its
+        basic move and rename operations.
+    </div>
+</section>
+
+<!-- 3. CD -->
+<section class="command" id="cd">
+    <span class="command-number">Command 03</span>
+    <h2>cd — Change Directory</h2>
+
+    <p>
+        The <code>cd</code> command changes the current working
+        directory. It allows the user to navigate between folders
+        without leaving the OWLIX shell.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">cd [PATH]</div>
+
+    <h3>Examples</h3>
+    <pre><code># Enter a directory
+cd projects
+
+# Enter a nested directory
+cd projects/analysis
+
+# Move to the parent directory
+cd ..
+
+# Move to the current user's home directory
+cd ~</code></pre>
+
+    <h3>Understanding the working directory</h3>
+    <p>
+        The current working directory determines where relative file
+        paths are interpreted. For example, if the current directory
+        is <code>projects</code>, the path
+        <code>data.csv</code> refers to a file inside that directory.
+    </p>
+</section>
+
+<!-- 4. MKDIR -->
+<section class="command" id="mkdir">
+    <span class="command-number">Command 04</span>
+    <h2>mkdir — Create Directories</h2>
+
+    <p>
+        The <code>mkdir</code> command creates new directories.
+        Directories help organise datasets, scripts, documentation,
+        experiments, and project files.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">mkdir [OPTIONS] DIRECTORY</div>
+
+    <h3>Examples</h3>
+    <pre><code># Create a directory
+mkdir datasets
+
+# Create another directory
+mkdir scripts
+
+# Create a project directory
+mkdir research_project</code></pre>
+
+    <div class="note">
+        Use separate directories to organise project components.
+        For example, a research project may contain folders for
+        <code>data</code>, <code>notebooks</code>,
+        <code>scripts</code>, and <code>results</code>.
+    </div>
+</section>
+
+<!-- 5. EXPLORER -->
+<section class="command" id="explorer">
+    <span class="command-number">Command 05</span>
+    <h2>explorer — Open a Location in Windows Explorer</h2>
+
+    <p>
+        The <code>explorer</code> command opens a file or directory
+        location using the Windows File Explorer graphical interface.
+        It provides a bridge between the OWLIX command-line environment
+        and the Windows desktop.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">explorer [PATH]</div>
+
+    <h3>Examples</h3>
+    <pre><code># Open the current directory
+explorer .
+
+# Open a specific directory
+explorer datasets
+
+# Open a project directory
+explorer research_project</code></pre>
+
+    <div class="warning">
+        <strong>Platform limitation:</strong>
+        This command is Windows-specific in the current implementation.
+        It uses Python's <code>os.startfile()</code> functionality.
+        It is not a portable Linux command.
+    </div>
+</section>
+
+<!-- 6. RM -->
+<section class="command" id="rm">
+    <span class="command-number">Command 06</span>
+    <h2>rm — Remove Files and Directories</h2>
+
+    <p>
+        The <code>rm</code> command removes files and directories.
+        It is useful for deleting unwanted files, temporary outputs,
+        and obsolete project folders.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">rm [OPTIONS] PATH</div>
+
+    <h3>Options</h3>
+    <table>
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr>
+            <td><code>-r</code></td>
+            <td>Removes a directory and its contents recursively.</td>
+        </tr>
+        <tr>
+            <td><code>-R</code></td>
+            <td>Performs recursive removal.</td>
+        </tr>
+        <tr>
+            <td><code>-f</code></td>
+            <td>Forces removal where supported by the implementation.</td>
+        </tr>
+        <tr>
+            <td><code>-rf</code></td>
+            <td>Combines recursive and force removal.</td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code># Remove a file
+rm temporary.csv
+
+# Remove another file
+rm old_script.py
+
+# Remove a directory and its contents
+rm -r old_project
+
+# Force recursive removal
+rm -rf old_project</code></pre>
+
+    <div class="warning">
+        <strong>Destructive operation:</strong>
+        Recursive and force removal can permanently delete files and
+        directories. Check the target path carefully before executing
+        <code>rm -r</code> or <code>rm -rf</code>.
+    </div>
+</section>
+
+<!-- 7. TREE -->
+<section class="command" id="tree">
+    <span class="command-number">Command 07</span>
+    <h2>tree — Display Directory Structure</h2>
+
+    <p>
+        The <code>tree</code> command displays files and directories
+        in a hierarchical tree structure. It helps users understand
+        how a project is organised.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">tree [PATH]</div>
+
+    <h3>Examples</h3>
+    <pre><code># Display the current directory structure
+tree
+
+# Display a particular directory
+tree research_project
+
+# Display the structure of a data directory
+tree datasets</code></pre>
+
+    <h3>Example output</h3>
+    <pre><code>research_project/
+├── data/
+│   ├── raw.csv
+│   └── cleaned.csv
+├── scripts/
+│   ├── preprocessing.py
+│   └── analysis.py
+└── results/
+    └── summary.txt</code></pre>
+
+    <div class="note">
+        The displayed structure is illustrative. Actual output depends
+        on the files and directories present in the selected location.
+    </div>
+</section>
+
+<!-- 8. LS -->
+<section class="command" id="ls">
+    <span class="command-number">Command 08</span>
+    <h2>ls — List Directory Contents</h2>
+
+    <p>
+        The <code>ls</code> command displays the files and directories
+        contained in a specified location. If no path is provided,
+        it lists the contents of the current working directory.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">ls [OPTIONS] [PATH]</div>
+
+    <h3>Examples</h3>
+    <pre><code># List the current directory
+ls
+
+# List a particular directory
+ls datasets
+
+# List the contents of a project
+ls research_project</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        OWLIX supports a simplified form of directory listing.
+        Combined flags such as <code>-la</code> may not work as they
+        do in GNU/Linux. Use only the options implemented in the
+        current OWLIX version.
+    </div>
+</section>
+
+<!-- 9. TOUCH -->
+<section class="command" id="touch">
+    <span class="command-number">Command 09</span>
+    <h2>touch — Create an Empty File</h2>
+
+    <p>
+        The <code>touch</code> command creates an empty file when
+        the specified file does not exist. It can also update file
+        timestamps depending on the implementation.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">touch FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Create an empty text file
+touch notes.txt
+
+# Create a Python file
+touch analysis.py
+
+# Create a CSV file
+touch dataset.csv</code></pre>
+
+    <div class="note">
+        A newly created file is empty. Use a text editor or another
+        file-writing command to add content.
+    </div>
+</section>
+
+<!-- 10. NANO -->
+<section class="command" id="nano">
+    <span class="command-number">Command 10</span>
+    <h2>nano — Edit a Text File</h2>
+
+    <p>
+        The <code>nano</code> command opens a text file for editing
+        within the terminal environment. It is useful for creating
+        and modifying scripts, configuration files, and notes.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">nano FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Open a text file
+nano notes.txt
+
+# Edit a Python script
+nano analysis.py
+
+# Edit a configuration file
+nano config.txt</code></pre>
+
+    <div class="note">
+        The exact editing experience depends on the editor integration
+        provided by the OWLIX implementation. Do not assume that all
+        GNU Nano keyboard shortcuts are available unless they are
+        implemented.
+    </div>
+</section>
+
+<!-- 11. CAT -->
+<section class="command" id="cat">
+    <span class="command-number">Command 11</span>
+    <h2>cat — Display File Contents</h2>
+
+    <p>
+        The <code>cat</code> command displays the contents of a text
+        file in the terminal. It is useful for quickly inspecting
+        small files without opening a separate editor.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">cat FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Display a text file
+cat notes.txt
+
+# Display a Python script
+cat analysis.py
+
+# Display a CSV file
+cat dataset.csv</code></pre>
+
+    <div class="note">
+        For large files, displaying the entire content may produce
+        a substantial amount of terminal output. Consider using
+        <code>head</code> or <code>less</code> when appropriate.
+    </div>
+</section>
+
+<!-- 12. LESS -->
+<section class="command" id="less">
+    <span class="command-number">Command 12</span>
+    <h2>less — View File Contents</h2>
+
+    <p>
+        The <code>less</code> command provides a way to inspect
+        the contents of a text file without displaying the entire
+        file at once.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">less FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># View a text file
+less notes.txt
+
+# View a log file
+less application.log
+
+# View a large dataset text export
+less dataset.txt</code></pre>
+
+    <div class="note">
+        The exact navigation keys and interactive behaviour depend
+        on the OWLIX implementation of <code>less</code>.
+    </div>
+</section>
+
+<!-- 13. HEAD -->
+<section class="command" id="head">
+    <span class="command-number">Command 13</span>
+    <h2>head — Display the Beginning of a File</h2>
+
+    <p>
+        The <code>head</code> command displays the first part of a
+        file. It is especially useful for inspecting the beginning
+        of a dataset or checking the structure of a text file.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">head [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Display the beginning of a file
+head dataset.csv</code></pre>
+
+    <div class="note">
+        Use the number-of-lines option only as documented by the
+        active OWLIX implementation. This manual does not assume
+        additional options beyond those verified in the command
+        implementation.
+    </div>
+</section>
+
+<!-- 14. TAIL -->
+<section class="command" id="tail">
+    <span class="command-number">Command 14</span>
+    <h2>tail — Display the End of a File</h2>
+
+    <p>
+        The <code>tail</code> command displays the last part of a
+        file. It is useful for inspecting recent records in a dataset,
+        the final lines of a log, or the output of a text file.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">tail [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Display the end of a file
+tail dataset.csv</code></pre>
+
+    <div class="warning">
+        <strong>Implementation limitation:</strong>
+        The current documented behaviour reads the file and retains
+        the last N lines. It does not provide the continuous follow
+        mode commonly associated with <code>tail -f</code>.
+    </div>
+</section>
+
+<!-- 15. WC -->
+<section class="command" id="wc">
+    <span class="command-number">Command 15</span>
+    <h2>wc — Count Lines, Words, and Characters or Bytes</h2>
+
+    <p>
+        The <code>wc</code> command calculates basic measurements
+        of a text file. It can be used to inspect the size and
+        structure of text-based data.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">wc [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Inspect a text file
+wc notes.txt
+
+# Inspect a dataset export
+wc dataset.csv</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        The OWLIX implementation works with UTF-8 text. Byte counts
+        for non-ASCII characters require care because a single
+        character may occupy more than one byte.
+    </div>
+</section>
+
+<!-- 16. DIFF -->
+<section class="command" id="diff">
+    <span class="command-number">Command 16</span>
+    <h2>diff — Compare Two Files</h2>
+
+    <p>
+        The <code>diff</code> command compares two files and helps
+        identify differences between their contents. It can be useful
+        when comparing versions of scripts, configuration files,
+        or text-based datasets.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">diff [OPTIONS] FILE1 FILE2</div>
+
+    <h3>Examples</h3>
+    <pre><code># Compare two files
+diff original.txt modified.txt
+
+# Compare two versions of a script
+diff old_script.py new_script.py</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        The <code>-i</code> option performs a case-insensitive
+        comparison. In the current implementation, displayed lines
+        may be converted to lowercase as part of this behaviour.
+    </div>
+</section>
+
+<!-- 17. SORT -->
+<section class="command" id="sort">
+    <span class="command-number">Command 17</span>
+    <h2>sort — Sort Lines in a File</h2>
+
+    <p>
+        The <code>sort</code> command arranges lines of text according
+        to a sorting order. It can help organise text files and
+        prepare data for further inspection.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">sort [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Sort the contents of a file
+sort names.txt
+
+# Sort a numeric text file
+sort values.txt</code></pre>
+
+    <div class="warning">
+        <strong>Implementation limitation:</strong>
+        Numeric sorting expects numeric lines in the supported
+        implementation. The command reads the full file into memory,
+        so very large files may require substantial memory.
+    </div>
+</section>
+
+<!-- 18. UNIQ -->
+<section class="command" id="uniq">
+    <span class="command-number">Command 18</span>
+    <h2>uniq — Identify or Remove Adjacent Duplicate Lines</h2>
+
+    <p>
+        The <code>uniq</code> command processes repeated lines in
+        text files. It is commonly used to identify or remove
+        consecutive duplicate entries.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">uniq [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Process repeated lines
+uniq names.txt</code></pre>
+
+    <div class="note">
+        <strong>Important:</strong>
+        <code>uniq</code> checks adjacent duplicate lines. If
+        identical values are separated by other lines, they may
+        not be treated as duplicates. Sorting the file first can
+        bring identical lines together.
+    </div>
+
+    <pre><code># Sort before processing repeated lines
+sort names.txt
+uniq names.txt</code></pre>
+</section>
+
+<!-- 19. CUT -->
+<section class="command" id="cut">
+    <span class="command-number">Command 19</span>
+    <h2>cut — Extract Selected Fields from Text</h2>
+
+    <p>
+        The <code>cut</code> command extracts selected portions
+        of text. It is useful when working with delimited text
+        files, such as CSV-style records.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">cut [OPTIONS] FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code># Extract selected fields from a delimited text file
+cut dataset.csv</code></pre>
+
+    <div class="note">
+        <strong>Implementation note:</strong>
+        The command's field and delimiter behaviour depends on
+        the options implemented in OWLIX. Open-ended field
+        selection ranges may be less efficient in the current
+        implementation.
+    </div>
+</section>
+
+<!-- 20. ECHO -->
+<section class="command" id="echo">
+    <span class="command-number">Command 20</span>
+    <h2>echo — Display Text</h2>
+
+    <p>
+        The <code>echo</code> command prints text to the terminal.
+        It is useful for displaying messages, checking simple
+        values, and producing text output.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">echo [OPTIONS] TEXT</div>
+
+    <h3>Examples</h3>
+    <pre><code># Display a message
+echo Hello OWLIX
+
+# Display a sentence
+echo Welcome to the OWLIX computational shell</code></pre>
+
+    <h3>Supported escape sequences</h3>
+    <table>
+        <tr><th>Sequence</th><th>Meaning</th></tr>
+        <tr><td><code>\n</code></td><td>New line.</td></tr>
+        <tr><td><code>\t</code></td><td>Horizontal tab.</td></tr>
+        <tr><td><code>\r</code></td><td>Carriage return.</td></tr>
+        <tr><td><code>\\</code></td><td>Literal backslash.</td></tr>
+    </table>
+
+    <div class="note">
+        <strong>Implementation limitation:</strong>
+        OWLIX supports the documented escape sequences, but does
+        not provide shell-style variable expansion or command
+        substitution. Quoting is handled using Python's
+        <code>shlex</code> functionality.
+    </div>
+</section>
+
+<div class="part-heading">
+    <h2>Part II — System Commands</h2>
+    <p>
+        System commands provide information about the current user,
+        operating system, file permissions, and command history.
+    </p>
+</div>
+
+<!-- 21. WHOAMI -->
+<section class="command" id="whoami">
+    <span class="command-number">Command 21</span>
+    <h2>whoami — Display the Current User</h2>
+
+    <p>
+        The <code>whoami</code> command displays the username
+        associated with the current operating-system session.
+        It helps identify which user account is executing commands.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">whoami</div>
+
+    <h3>Example</h3>
+    <pre><code>whoami</code></pre>
+
+    <h3>Understanding the output</h3>
+    <p>
+        The output represents the current operating-system user.
+        It is not necessarily the name of the person who created
+        the OWLIX project or launched the terminal.
+    </p>
+</section>
+
+<!-- 22. UNAME -->
+<section class="command" id="uname">
+    <span class="command-number">Command 22</span>
+    <h2>uname — Display Operating-System Information</h2>
+
+    <p>
+        The <code>uname</code> command displays information about
+        the operating system or system environment. It is useful
+        when checking the platform on which OWLIX is running.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">uname [OPTIONS]</div>
+
+    <h3>Example</h3>
+    <pre><code>uname</code></pre>
+
+    <div class="note">
+        The precise information displayed depends on the underlying
+        operating system and the options supported by the OWLIX
+        implementation.
+    </div>
+</section>
+
+<!-- 23. CHMOD -->
+<section class="command" id="chmod">
+    <span class="command-number">Command 23</span>
+    <h2>chmod — Change File Permissions</h2>
+
+    <p>
+        The <code>chmod</code> command changes the permission
+        settings of a file or directory. On Unix-like systems,
+        permissions determine which users can read, write, or
+        execute a file.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">chmod MODE FILE</div>
+
+    <h3>Understanding permission categories</h3>
+    <table>
+        <tr><th>Category</th><th>Meaning</th></tr>
+        <tr><td><code>u</code></td><td>Owner of the file.</td></tr>
+        <tr><td><code>g</code></td><td>Group associated with the file.</td></tr>
+        <tr><td><code>o</code></td><td>Other users.</td></tr>
+        <tr><td><code>a</code></td><td>All user categories.</td></tr>
+    </table>
+
+    <h3>Permission symbols</h3>
+    <table>
+        <tr><th>Symbol</th><th>Meaning</th></tr>
+        <tr><td><code>r</code></td><td>Read permission.</td></tr>
+        <tr><td><code>w</code></td><td>Write permission.</td></tr>
+        <tr><td><code>x</code></td><td>Execute permission.</td></tr>
+    </table>
+
+    <h3>Permission values</h3>
+    <table>
+        <tr><th>Value</th><th>Permission</th></tr>
+        <tr><td><code>4</code></td><td>Read.</td></tr>
+        <tr><td><code>2</code></td><td>Write.</td></tr>
+        <tr><td><code>1</code></td><td>Execute.</td></tr>
+        <tr><td><code>7</code></td><td>Read, write, and execute.</td></tr>
+        <tr><td><code>6</code></td><td>Read and write.</td></tr>
+        <tr><td><code>5</code></td><td>Read and execute.</td></tr>
+    </table>
+
+    <h3>Example permission notation</h3>
+    <pre><code>chmod 755 script.sh
+chmod 644 notes.txt</code></pre>
+
+    <div class="warning">
+        <strong>Platform limitation:</strong>
+        Windows uses a different file-permission model from Unix-like
+        systems. Python's <code>os.chmod()</code> has limited behaviour
+        on Windows and does not provide full Unix permission semantics.
+        Therefore, permission changes may behave differently depending
+        on the operating system.
+    </div>
+</section>
+
+<!-- 24. HISTORY -->
+<section class="command" id="history">
+    <span class="command-number">Command 24</span>
+    <h2>history — Display Command History</h2>
+
+    <p>
+        The <code>history</code> command displays previously executed
+        commands in the OWLIX shell. It helps users review their
+        terminal activity and repeat commands when necessary.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">history [OPTIONS]</div>
+
+    <h3>Options</h3>
+    <table>
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr>
+            <td><code>-c</code></td>
+            <td>Clears the stored command history.</td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code># Display command history
+history
+
+# Clear command history
+history -c</code></pre>
+
+    <h3>Where is history stored?</h3>
+    <p>
+        OWLIX stores command history in:
+    </p>
+
+    <div class="syntax">~/.owlix/history.txt</div>
+
+    <p>
+        The tilde (<code>~</code>) represents the current user's
+        home directory. The history file allows commands to remain
+        available beyond a single shell session.
+    </p>
+
+    <div class="warning">
+        <strong>Implementation detail:</strong>
+        The OWLIX main loop records a command before dispatching it.
+        Consequently, when <code>history -c</code> is executed,
+        its own invocation may also be recorded after the history
+        is cleared, depending on the command-processing sequence.
+    </div>
+</section>
+
+<section class="intro">
+    <h2>Implementation and compatibility notes</h2>
+
+    <p>
+        OWLIX is a Python-based computational shell. Its commands
+        provide familiar command-line behaviour, but they are not
+        intended to be complete replacements for every Unix,
+        Linux, or Windows command-line utility.
+    </p>
+
+    <h3>Important distinctions</h3>
+    <ul>
+        <li>
+            Some commands are implemented directly in Python rather
+            than delegated to the operating system.
+        </li>
+        <li>
+            Windows-specific functionality may differ from Linux
+            or macOS behaviour.
+        </li>
+        <li>
+            A familiar command name does not guarantee complete
+            compatibility with GNU or POSIX options.
+        </li>
+        <li>
+            File operations should be tested carefully, especially
+            when they involve recursive deletion or overwriting.
+        </li>
+        <li>
+            The actual OWLIX source code and registered command
+            handlers determine which options are available.
+        </li>
+    </ul>
+
+    <h3>External command execution</h3>
+    <p>
+        OWLIX may also execute external programs through Python's
+        executable lookup and subprocess facilities. This is
+        different from implementing a complete system shell.
+    </p>
+
+    <div class="warning">
+        The current execution model uses
+        <code>shutil.which()</code> and
+        <code>subprocess.run()</code> without
+        <code>shell=True</code>. It does not provide general shell
+        features such as pipes, output redirection, command chaining,
+        variable expansion, or wildcard expansion. Commands such as
+        <code>dir</code>, <code>copy</code>, and <code>del</code>
+        may be command-interpreter built-ins rather than standalone
+        executables.
+    </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+    <p><strong>OWLIX Computational Shell</strong></p>
+    <p>Core and System Commands Reference Manual</p>
+    <p>Documentation for the OWLIX command-line environment.</p>
+    <a class="back-top" href="#top">Back to top ↑</a>
+</footer>
+
+</body>
+</html>

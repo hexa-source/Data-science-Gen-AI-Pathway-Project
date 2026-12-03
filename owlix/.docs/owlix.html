@@ -1,0 +1,733 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWLIX Application Management Reference</title>
+
+<style>
+:root {
+    --primary: #172554;
+    --secondary: #2563eb;
+    --accent: #0f766e;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe2ea;
+    --code-bg: #111827;
+    --code-text: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #1d4ed8);
+    color: white;
+    padding: 55px 25px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0 0 12px;
+}
+
+header p {
+    max-width: 750px;
+    color: #dbeafe;
+}
+
+.version {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 12px;
+    border: 1px solid #93c5fd;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 25px;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 22px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #eff6ff;
+    color: var(--secondary);
+}
+
+main {
+    min-width: 0;
+}
+
+.intro,
+.command {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.command {
+    scroll-margin-top: 20px;
+}
+
+.command h2 {
+    color: var(--primary);
+    font-size: 1.7rem;
+    margin-top: 0;
+}
+
+.command-number {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.command h3 {
+    font-size: 1.05rem;
+    margin: 25px 0 8px;
+    color: #334155;
+}
+
+.syntax {
+    background: #eff6ff;
+    border-left: 4px solid var(--secondary);
+    padding: 13px 16px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 17px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+p code, li code, td code {
+    background: #eaf0f8;
+    color: #1d4ed8;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 0.93rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.note {
+    background: #f0fdfa;
+    border-left: 4px solid var(--accent);
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media print {
+    .sidebar {
+        display: none;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .command, .intro {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <div class="header-content">
+        <h1>OWLIX Application Management</h1>
+
+        <p>
+            Command Reference Manual
+        </p>
+
+        <p>
+            A guide to managing the OWLIX application, inspecting
+            application information, and configuring user settings
+            through the OWLIX command-line interface.
+        </p>
+
+        <span class="version">Application Commands</span>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Contents</h2>
+
+    <a href="#overview">Introduction</a>
+    <a href="#owlix">25. owlix</a>
+    <a href="#config">26. owlix config</a>
+    <a href="#validation">Configuration validation</a>
+</aside>
+
+<main>
+
+<section class="intro" id="overview">
+    <h2>About this manual</h2>
+
+    <p>
+        The OWLIX application management commands provide access
+        to application-level operations and configuration settings.
+        They allow users to inspect the OWLIX application, view
+        available subcommands, and manage their application profile.
+    </p>
+
+    <p>
+        This manual covers two command levels:
+    </p>
+
+    <ul>
+        <li>
+            <code>owlix</code> — general application management.
+        </li>
+        <li>
+            <code>owlix config</code> — configuration management.
+        </li>
+    </ul>
+
+    <div class="note">
+        <strong>Command hierarchy:</strong>
+        The <code>config</code> command is a subcommand of
+        <code>owlix</code>. Therefore, configuration operations
+        are executed using <code>owlix config</code>, followed
+        by the relevant option.
+    </div>
+</section>
+
+<!-- COMMAND 25 -->
+
+<section class="command" id="owlix">
+
+    <span class="command-number">Command 25</span>
+
+    <h2>owlix — OWLIX Application Management</h2>
+
+    <p>
+        The <code>owlix</code> command provides access to
+        application-level management features of the OWLIX
+        computational environment.
+    </p>
+
+    <p>
+        It allows users to display application help information,
+        inspect the installed OWLIX version, and list available
+        application subcommands.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">
+        owlix [OPTIONS]
+    </div>
+
+    <h3>Global options</h3>
+
+    <table>
+        <tr>
+            <th>Option</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td><code>-h</code></td>
+            <td>
+                Displays help information for the OWLIX application
+                command.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--help</code></td>
+            <td>
+                Displays the available global options and usage
+                information.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--version</code></td>
+            <td>
+                Displays the currently installed OWLIX version.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--list</code></td>
+            <td>
+                Lists the available OWLIX application subcommands.
+            </td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+
+    <p><strong>1. Display application help</strong></p>
+
+    <pre><code>owlix --help</code></pre>
+
+    <p>
+        Displays the general help information for the OWLIX
+        application command.
+    </p>
+
+    <p><strong>2. Display the OWLIX version</strong></p>
+
+    <pre><code>owlix --version</code></pre>
+
+    <p>
+        Displays the installed version of OWLIX.
+    </p>
+
+    <p><strong>3. List available application subcommands</strong></p>
+
+    <pre><code>owlix --list</code></pre>
+
+    <p>
+        Displays the application-level subcommands registered
+        in the OWLIX environment.
+    </p>
+
+    <div class="note">
+        <strong>Understanding application subcommands:</strong>
+        An application subcommand represents a management feature
+        provided by OWLIX. For example,
+        <code>config</code> provides functionality for managing
+        application settings.
+    </div>
+
+</section>
+
+
+<!-- COMMAND 26 -->
+
+<section class="command" id="config">
+
+    <span class="command-number">Command 26</span>
+
+    <h2>owlix config — Manage OWLIX Settings</h2>
+
+    <p>
+        The <code>owlix config</code> command manages the
+        configuration settings of the OWLIX application.
+    </p>
+
+    <p>
+        It allows users to view, update, list, and reset
+        application profile settings, including the configured
+        username and email address.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">
+        owlix config [OPTIONS]
+    </div>
+
+    <h3>Available options</h3>
+
+    <table>
+        <tr>
+            <th>Option</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td><code>-h</code></td>
+            <td>
+                Displays help information for the configuration
+                command.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--help</code></td>
+            <td>
+                Displays the configuration command usage and
+                available options.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--list</code></td>
+            <td>
+                Lists the available configuration keys.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--username</code></td>
+            <td>
+                Displays the currently configured OWLIX username.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--username NAME</code></td>
+            <td>
+                Sets the OWLIX username to the supplied name.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--email</code></td>
+            <td>
+                Displays the currently configured email address.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--email ADDRESS</code></td>
+            <td>
+                Sets the OWLIX email address to the supplied
+                email address.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--reset-username</code></td>
+            <td>
+                Resets the configured username to an empty value.
+            </td>
+        </tr>
+
+        <tr>
+            <td><code>--reset-email</code></td>
+            <td>
+                Resets the configured email address to an empty value.
+            </td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+
+    <p><strong>1. Display configuration help</strong></p>
+
+    <pre><code>owlix config --help</code></pre>
+
+    <p>
+        Displays the available configuration options and their
+        usage instructions.
+    </p>
+
+    <p><strong>2. List available configuration keys</strong></p>
+
+    <pre><code>owlix config --list</code></pre>
+
+    <p>
+        Displays the configuration keys that can be managed
+        through the configuration command.
+    </p>
+
+    <p><strong>3. Display the configured username</strong></p>
+
+    <pre><code>owlix config --username</code></pre>
+
+    <p>
+        Displays the username currently stored in the OWLIX
+        configuration file.
+    </p>
+
+    <p><strong>4. Set the username</strong></p>
+
+    <pre><code>owlix config --username hex</code></pre>
+
+    <p>
+        Sets the configured OWLIX username to
+        <code>hex</code>.
+    </p>
+
+    <p><strong>5. Display the configured email address</strong></p>
+
+    <pre><code>owlix config --email</code></pre>
+
+    <p>
+        Displays the email address currently stored in the
+        configuration file.
+    </p>
+
+    <p><strong>6. Set the email address</strong></p>
+
+    <pre><code>owlix config --email hex@example.com</code></pre>
+
+    <p>
+        Sets the OWLIX email address to
+        <code>hex@example.com</code>.
+    </p>
+
+    <p><strong>7. Reset the username</strong></p>
+
+    <pre><code>owlix config --reset-username</code></pre>
+
+    <p>
+        Clears the configured username by setting it to an
+        empty value.
+    </p>
+
+    <p><strong>8. Reset the email address</strong></p>
+
+    <pre><code>owlix config --reset-email</code></pre>
+
+    <p>
+        Clears the configured email address by setting it to
+        an empty value.
+    </p>
+
+    <div class="warning">
+        <strong>Important:</strong>
+        Resetting a configuration value does not delete the
+        configuration file. It resets the selected setting
+        to an empty value.
+    </div>
+
+</section>
+
+
+<!-- VALIDATION -->
+
+<section class="intro" id="validation">
+
+    <h2>Configuration Validation</h2>
+
+    <p>
+        OWLIX validates user-provided configuration values before
+        storing them. This helps maintain consistent and valid
+        application settings.
+    </p>
+
+    <h3>Username validation</h3>
+
+    <p>
+        The username must satisfy the following conditions:
+    </p>
+
+    <ul>
+        <li>It must not be empty.</li>
+        <li>It must contain no more than 32 characters.</li>
+        <li>
+            It may contain letters, numbers, underscores,
+            periods, and hyphens only.
+        </li>
+    </ul>
+
+    <h3>Examples of valid usernames</h3>
+
+    <pre><code>hex
+hex_01
+hex.dev
+hex-user
+hex2026</code></pre>
+
+    <h3>Examples of invalid usernames</h3>
+
+    <pre><code>hex user
+hex@user
+hex/user
+hex#01</code></pre>
+
+    <div class="note">
+        Spaces and unsupported special characters are not
+        permitted in the username.
+    </div>
+
+    <h3>Email validation</h3>
+
+    <p>
+        OWLIX performs basic email-address format validation
+        before saving an email address.
+    </p>
+
+    <p>
+        The validation checks whether the supplied value
+        resembles a properly formatted email address.
+    </p>
+
+    <div class="warning">
+        <strong>Validation limitation:</strong>
+        Basic email-format validation does not establish whether
+        the mailbox exists, whether the address is active, or
+        whether the user owns that address.
+    </div>
+
+</section>
+
+
+
+</section>
+
+<section class="intro">
+
+    <h2>Summary</h2>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Primary responsibility</th>
+        </tr>
+
+        <tr>
+            <td><code>owlix --help</code></td>
+            <td>Display application help.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix --version</code></td>
+            <td>Display the installed version.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix --list</code></td>
+            <td>List application subcommands.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix config --list</code></td>
+            <td>List configuration keys.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix config --username</code></td>
+            <td>View or set the username.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix config --email</code></td>
+            <td>View or set the email address.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix config --reset-username</code></td>
+            <td>Clear the username.</td>
+        </tr>
+
+        <tr>
+            <td><code>owlix config --reset-email</code></td>
+            <td>Clear the email address.</td>
+        </tr>
+    </table>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    <p><strong>OWLIX Computational Shell</strong></p>
+    <p>Application Management Reference Manual</p>
+    <p>Documentation for OWLIX application-level commands.</p>
+    <a href="#top">Back to top ↑</a>
+</footer>
+
+</body>
+</html>

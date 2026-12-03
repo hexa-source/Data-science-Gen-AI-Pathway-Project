@@ -3,4 +3,10 @@ __pycache__/
 .venv/
 *.pkl
 *.joblib
+artifacts/
 data/
+Deliverable4/
+Deliverable5/
+Deliverable2/MLSigmoid.py
+Final project/
+psql/

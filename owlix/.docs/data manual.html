@@ -1,0 +1,1999 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWLIX | Data Commands Manual</title>
+
+<style>
+:root {
+    --primary: #102a56;
+    --secondary: #1769aa;
+    --accent: #38a3e0;
+    --background: #f3f6fb;
+    --surface: #ffffff;
+    --text: #243247;
+    --muted: #64748b;
+    --border: #dce5ef;
+    --code: #101d32;
+    --success: #e7f6ed;
+    --warning: #fff4dc;
+    --info: #eaf4ff;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(120deg, #0b1e3c, #174f89, #2385c5);
+    color: white;
+    padding: 48px 7%;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+header p {
+    max-width: 850px;
+    margin: 0;
+    color: #dcecff;
+}
+
+.header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.sidebar h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-top: 0;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #52647b;
+    font-size: 13px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    margin: 2px 0;
+}
+
+.sidebar a:hover {
+    color: var(--secondary);
+    background: #edf5ff;
+}
+
+.sidebar .group {
+    color: var(--primary);
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+main {
+    min-width: 0;
+}
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    color: var(--primary);
+    font-size: 23px;
+    margin-top: 0;
+    border-bottom: 2px solid #e8eef6;
+    padding-bottom: 12px;
+}
+
+section h3 {
+    color: var(--secondary);
+    font-size: 18px;
+    margin-top: 27px;
+}
+
+section h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.command-number {
+    display: inline-block;
+    background: #eaf3ff;
+    color: #1769aa;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    margin-right: 7px;
+    vertical-align: middle;
+}
+
+.syntax {
+    background: var(--code);
+    color: #d9edff;
+    padding: 15px 18px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    overflow-x: auto;
+    margin: 12px 0 18px;
+}
+
+pre {
+    background: var(--code);
+    color: #d9edff;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+p code, li code, td code {
+    background: #edf2f8;
+    color: #145b9b;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: .92em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0 22px;
+    font-size: 14px;
+}
+
+th {
+    background: #edf4fc;
+    color: var(--primary);
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    vertical-align: top;
+}
+
+tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.note, .warning, .tip {
+    padding: 14px 17px;
+    border-radius: 7px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.note {
+    background: var(--info);
+    border-left: 4px solid #2785ce;
+}
+
+.warning {
+    background: var(--warning);
+    border-left: 4px solid #e6a52e;
+}
+
+.tip {
+    background: var(--success);
+    border-left: 4px solid #36a269;
+}
+
+ul, ol {
+    padding-left: 23px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 15px;
+    font-size: 13px;
+}
+
+.back-top {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+@media(max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+        max-height: 400px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 20px;
+    }
+
+    header {
+        padding: 35px 6%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+    }
+}
+
+@media print {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    section {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <span class="header-tag">OWLIX DOCUMENTATION</span>
+    <h1>Data Commands Manual</h1>
+    <p>
+        A practical reference guide to dataset loading, inspection, cleaning,
+        manipulation and statistical analysis using the OWLIX computational shell.
+    </p>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+    <h3>DOCUMENTATION CONTENTS</h3>
+
+    <a href="#introduction">Introduction</a>
+    <a href="#command-structure">Command Structure</a>
+
+    <a class="group" href="#loading">1. Loading and Saving</a>
+    <a href="#load">--load</a>
+    <a href="#save">--save</a>
+
+    <a class="group" href="#inspection">2. Dataset Inspection</a>
+    <a href="#shape">--shape</a>
+    <a href="#columns">--columns</a>
+    <a href="#dtypes">--dtypes</a>
+    <a href="#info">--info</a>
+    <a href="#describe">--describe</a>
+    <a href="#describeall">--describeall</a>
+    <a href="#head">--head</a>
+    <a href="#tail">--tail</a>
+    <a href="#sample">--sample</a>
+    <a href="#column">--column</a>
+
+    <a class="group" href="#cleaning">3. Data Cleaning</a>
+    <a href="#null">--null</a>
+    <a href="#duplicate">--duplicate</a>
+    <a href="#rmnull">--rmnull</a>
+    <a href="#rmduplicate">--rmduplicate</a>
+    <a href="#fillnull">--fillnull</a>
+
+    <a class="group" href="#manipulation">4. Data Manipulation</a>
+    <a href="#sort">--sort</a>
+    <a href="#filter">--filter</a>
+    <a href="#group">--group</a>
+    <a href="#value-counts">--value-counts</a>
+    <a href="#reset-index">--reset-index</a>
+
+    <a class="group" href="#statistics">5. Statistical Analysis</a>
+    <a href="#correlation">--correlation</a>
+
+    <a class="group" href="#saving-results">6. Saving Results</a>
+    <a href="#save-results">Using --save with operations</a>
+
+    <a class="group" href="#workflow">7. Practical Workflow</a>
+    <a href="#summary">Command Summary</a>
+    <a class="group" href="#session-management"> 8. Data Session Management</a>
+    <a href="#session">--session</a>
+    <a href="#active">--active</a>
+    <a href="#registry">--registry</a>
+    <a href="#last-result">--last-result</a>
+    <a href="#result-info">--result-info</a>
+    <a href="#result-tracking">Automatic Result Tracking</a>
+    <a href="#session-saving">Session Result Saving</a>
+</aside>
+
+<main>
+
+<section id="introduction">
+    <h2>Introduction</h2>
+
+    <p>
+        The OWLIX Data module provides a command-line interface for working
+        with structured datasets. It allows researchers, statisticians and
+        engineers to load datasets, inspect their structure, clean data,
+        perform transformations and generate statistical summaries.
+    </p>
+
+    <p>
+        The module is designed around the DataFrame concept. A DataFrame
+        represents a tabular dataset containing rows and columns, similar
+        to a spreadsheet or database table.
+    </p>
+
+    <div class="note">
+        <strong>Important:</strong> OWLIX uses its own command interface.
+        Although many commands are inspired by familiar data science
+        operations, their syntax and behaviour are determined by the
+        OWLIX implementation.
+    </div>
+
+    <h3>What you can do with the Data module</h3>
+    <ul>
+        <li>Load datasets from supported file formats.</li>
+        <li>Inspect rows, columns, data types and dataset structure.</li>
+        <li>Identify and handle missing values and duplicates.</li>
+        <li>Sort, filter and group observations.</li>
+        <li>Generate descriptive statistics and correlations.</li>
+        <li>Save transformed datasets and operation results.</li>
+    </ul>
+</section>
+
+<section id="command-structure">
+    <h2>Command Structure</h2>
+
+    <p>All data operations begin with the <code>data</code> command.</p>
+
+    <div class="syntax">data [OPTIONS]</div>
+
+    <p>For example:</p>
+    <pre><code>data --load customers.csv
+data --shape
+data --describe
+data --head 10</code></pre>
+
+    <h3>Understanding the syntax</h3>
+    <table>
+        <tr><th>Element</th><th>Meaning</th></tr>
+        <tr><td><code>data</code></td><td>Invokes the OWLIX Data module.</td></tr>
+        <tr><td><code>--</code></td><td>Introduces a long-form command option.</td></tr>
+        <tr><td><code>FILE</code></td><td>A placeholder for a dataset filename or path.</td></tr>
+        <tr><td><code>COLUMN</code></td><td>A placeholder for a column name.</td></tr>
+        <tr><td><code>[N]</code></td><td>An optional numerical argument.</td></tr>
+    </table>
+
+    <div class="warning">
+        Do not assume that every option can be combined with every other
+        option. The current OWLIX data handler processes operations according
+        to its implemented command-dispatch logic.
+    </div>
+</section>
+
+<!-- 1. LOADING AND SAVING -->
+
+<section id="loading">
+    <h2>1. Dataset Loading and Saving</h2>
+    <p>
+        These commands allow you to import datasets into OWLIX and export
+        datasets to external files.
+    </p>
+</section>
+
+<section id="load">
+    <h2><span class="command-number">01</span> --load</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Loads a dataset from a supported file into the OWLIX data environment.
+        The loaded dataset becomes available for subsequent data operations.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --load FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --load customers.csv
+data --load sales.xlsx
+data --load research.json
+data --load data/cleaned_data.parquet</code></pre>
+
+    <h3>Supported formats</h3>
+    <table>
+        <tr><th>Extension</th><th>Format</th></tr>
+        <tr><td>.csv</td><td>Comma-separated values</td></tr>
+        <tr><td>.txt</td><td>Text data</td></tr>
+        <tr><td>.xlsx</td><td>Excel workbook</td></tr>
+        <tr><td>.xls</td><td>Older Excel workbook</td></tr>
+        <tr><td>.json</td><td>JSON data</td></tr>
+        <tr><td>.parquet</td><td>Parquet columnar format</td></tr>
+        <tr><td>.feather</td><td>Feather format</td></tr>
+        <tr><td>.pkl / .pickle</td><td>Python pickle format</td></tr>
+    </table>
+
+    <div class="note">
+        The formats above are supported by the dataset loading helper.
+        Actual loading success may depend on the required Python packages
+        and the structure of the supplied file.
+    </div>
+</section>
+
+<section id="save">
+    <h2><span class="command-number">02</span> --save</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Saves a dataset to an external file. It can save the active dataset
+        independently or be combined with supported data operations to save
+        their results.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --save FILE</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --save backup.csv
+data --save output.xlsx
+data --save results.json
+data --save analysis.parquet</code></pre>
+
+    <h3>Supported output formats</h3>
+    <table>
+        <tr><th>Extension</th><th>Format</th></tr>
+        <tr><td>.csv</td><td>CSV</td></tr>
+        <tr><td>.xlsx</td><td>Excel</td></tr>
+        <tr><td>.json</td><td>JSON</td></tr>
+        <tr><td>.parquet</td><td>Parquet</td></tr>
+    </table>
+
+    <div class="tip">
+        Use <code>data --save backup.csv</code> when you want to save the
+        active dataset without performing another transformation.
+    </div>
+</section>
+
+<!-- 2. INSPECTION -->
+
+<section id="inspection">
+    <h2>2. Dataset Inspection</h2>
+    <p>
+        Dataset inspection commands help you understand the structure,
+        dimensions, variables and contents of a dataset before performing
+        statistical analysis or machine learning.
+    </p>
+</section>
+
+<section id="shape">
+    <h2><span class="command-number">03</span> --shape</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays the dimensions of the active dataset: the number of rows
+        and the number of columns.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --shape</div>
+
+    <h3>Example</h3>
+    <pre><code>data --shape
+
+(1000, 8)</code></pre>
+
+    <h3>Understanding the output</h3>
+    <table>
+        <tr><th>Position</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>First value</td><td>Number of rows</td><td>1000 observations</td></tr>
+        <tr><td>Second value</td><td>Number of columns</td><td>8 variables</td></tr>
+    </table>
+
+    <p>
+        The example indicates that the dataset contains 1,000 observations
+        and 8 variables.
+    </p>
+</section>
+
+<section id="columns">
+    <h2><span class="command-number">04</span> --columns</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays the names of all columns contained in the active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --columns</div>
+
+    <h3>Example</h3>
+    <pre><code>data --columns
+
+Index(['customer_id', 'age', 'gender',
+       'income', 'location', 'purchase',
+       'credit_score', 'segment'], dtype='object')</code></pre>
+
+    <h3>When to use it</h3>
+    <ul>
+        <li>When you need to identify available variables.</li>
+        <li>Before selecting a column for filtering or grouping.</li>
+        <li>When checking the structure of an unfamiliar dataset.</li>
+    </ul>
+</section>
+
+<section id="dtypes">
+    <h2><span class="command-number">05</span> --dtypes</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays the data type of each column in the active dataset.
+        Data types determine the kind of values a variable can contain
+        and influence the operations that can be performed on it.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --dtypes</div>
+
+    <h3>Example</h3>
+    <pre><code>data --dtypes
+
+customer_id       int64
+age               int64
+gender           object
+income          float64
+purchase           bool
+credit_score    float64
+segment          object</code></pre>
+
+    <h3>Common data types</h3>
+    <table>
+        <tr><th>Data type</th><th>Description</th><th>Example</th></tr>
+        <tr><td>int64</td><td>Integer numbers</td><td>25, 100, 500</td></tr>
+        <tr><td>float64</td><td>Decimal numbers</td><td>25.5, 100.75</td></tr>
+        <tr><td>object</td><td>Often text or mixed Python objects</td><td>"Male"</td></tr>
+        <tr><td>bool</td><td>Boolean values</td><td>True, False</td></tr>
+        <tr><td>datetime64</td><td>Date and time values</td><td>2026-01-15</td></tr>
+    </table>
+
+    <div class="note">
+        A column containing numerical-looking values may still have an
+        object data type if its values were imported as text. Check data
+        types before performing numerical analysis.
+    </div>
+</section>
+
+<section id="info">
+    <h2><span class="command-number">06</span> --info</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays a concise structural summary of the active dataset,
+        including column information, non-null counts, data types and
+        memory usage.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --info</div>
+
+    <h3>Example</h3>
+    <pre><code>data --info
+
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 4 columns):
+ #   Column       Non-Null Count   Dtype
+ 0   age          1000 non-null    int64
+ 1   gender        980 non-null    object
+ 2   income        950 non-null    float64
+ 3   segment      1000 non-null    object
+
+dtypes: float64(1), int64(1), object(2)</code></pre>
+
+    <h3>Why this command is useful</h3>
+    <ul>
+        <li>Identifies columns with missing observations.</li>
+        <li>Shows the type of each variable.</li>
+        <li>Provides a quick overview of dataset structure.</li>
+    </ul>
+</section>
+
+<section id="describe">
+    <h2><span class="command-number">07</span> --describe</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Generates descriptive statistics for numerical columns in the
+        active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --describe</div>
+
+    <h3>Example</h3>
+    <pre><code>data --describe
+
+              age        income
+count      1000.0        950.00
+mean         32.5      85000.50
+std           8.2      25000.20
+min          18.0      20000.00
+25%          26.0      65000.00
+50%          31.0      82000.00
+75%          38.0     100000.00
+max          65.0     180000.00</code></pre>
+
+    <h3>Statistical measures</h3>
+    <table>
+        <tr><th>Measure</th><th>Meaning</th></tr>
+        <tr><td>count</td><td>Number of non-missing observations.</td></tr>
+        <tr><td>mean</td><td>Arithmetic average.</td></tr>
+        <tr><td>std</td><td>Standard deviation.</td></tr>
+        <tr><td>min</td><td>Minimum value.</td></tr>
+        <tr><td>25%</td><td>First quartile.</td></tr>
+        <tr><td>50%</td><td>Median or second quartile.</td></tr>
+        <tr><td>75%</td><td>Third quartile.</td></tr>
+        <tr><td>max</td><td>Maximum value.</td></tr>
+    </table>
+
+    <div class="tip">
+        Use this command during exploratory data analysis to understand
+        the central tendency, spread and range of numerical variables.
+    </div>
+</section>
+
+<section id="describeall">
+    <h2><span class="command-number">08</span> --describeall</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Generates descriptive statistics for all columns, including
+        numerical and categorical variables.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --describeall</div>
+
+    <h3>Example</h3>
+    <pre><code>data --describeall</code></pre>
+
+    <h3>Additional categorical statistics</h3>
+    <table>
+        <tr><th>Measure</th><th>Meaning</th></tr>
+        <tr><td>count</td><td>Number of non-missing observations.</td></tr>
+        <tr><td>unique</td><td>Number of distinct values.</td></tr>
+        <tr><td>top</td><td>Most frequently occurring value.</td></tr>
+        <tr><td>freq</td><td>Frequency of the most common value.</td></tr>
+    </table>
+
+    <div class="note">
+        The command uses the equivalent of including all column types
+        in the descriptive summary. Numerical and categorical columns
+        therefore have different statistical measures.
+    </div>
+</section>
+
+<section id="head">
+    <h2><span class="command-number">09</span> --head</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays the first N rows of the active dataset. It is useful
+        for inspecting the beginning of a dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --head [N]</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --head
+data --head 10
+data --head 20</code></pre>
+
+    <table>
+        <tr><th>Command</th><th>Expected behaviour</th></tr>
+        <tr><td><code>data --head</code></td><td>Displays the default first five rows.</td></tr>
+        <tr><td><code>data --head 10</code></td><td>Displays the first ten rows.</td></tr>
+        <tr><td><code>data --head 20</code></td><td>Displays the first twenty rows.</td></tr>
+    </table>
+</section>
+
+<section id="tail">
+    <h2><span class="command-number">10</span> --tail</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Displays the last N rows of the active dataset. It is useful
+        for checking the end of a dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --tail [N]</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --tail
+data --tail 10
+data --tail 25</code></pre>
+
+    <table>
+        <tr><th>Command</th><th>Expected behaviour</th></tr>
+        <tr><td><code>data --tail</code></td><td>Displays the default last five rows.</td></tr>
+        <tr><td><code>data --tail 10</code></td><td>Displays the last ten rows.</td></tr>
+        <tr><td><code>data --tail 25</code></td><td>Displays the last twenty-five rows.</td></tr>
+    </table>
+</section>
+
+<section id="sample">
+    <h2><span class="command-number">11</span> --sample</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Selects and displays a random sample of observations from the
+        active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --sample [N]</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --sample
+data --sample 10
+data --sample 50</code></pre>
+
+    <h3>Applications</h3>
+    <ul>
+        <li>Quick inspection of randomly selected observations.</li>
+        <li>Exploratory data analysis.</li>
+        <li>Checking whether the dataset contains unexpected values.</li>
+    </ul>
+
+    <div class="warning">
+        Random samples may differ between executions unless a random
+        seed is explicitly controlled by the implementation.
+    </div>
+</section>
+
+<section id="column">
+    <h2><span class="command-number">12</span> --column</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Inspects an individual column in the active dataset. This command
+        is useful when you want to focus on one variable rather than
+        displaying the entire DataFrame.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --column COLUMN</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --column age
+data --column income
+data --column gender
+data --column customer_id</code></pre>
+
+    <h3>Understanding its use</h3>
+    <p>
+        For example, if the dataset contains <code>age</code>,
+        <code>income</code> and <code>gender</code>, specifying
+        <code>age</code> focuses the inspection on that variable.
+    </p>
+
+    <div class="note">
+        <strong>Distinguish --column from --columns:</strong>
+        <ul>
+            <li><code>--columns</code> displays all column names.</li>
+            <li><code>--column age</code> targets one specified column.</li>
+        </ul>
+        The exact output of <code>--column</code> depends on the
+        implementation in the OWLIX data handler.
+    </div>
+</section>
+
+<!-- 3. DATA CLEANING -->
+
+<section id="cleaning">
+    <h2>3. Data Cleaning</h2>
+    <p>
+        Data cleaning involves identifying and handling missing values,
+        duplicate observations and other data quality problems.
+    </p>
+</section>
+
+<section id="null">
+    <h2><span class="command-number">13</span> --null</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Counts the number of missing values in each column of the
+        active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --null</div>
+
+    <h3>Example</h3>
+    <pre><code>data --null
+
+age              0
+gender          20
+income          50
+credit_score     5</code></pre>
+
+    <h3>Interpretation</h3>
+    <p>
+        The output indicates that the <code>gender</code> column contains
+        20 missing values, while the <code>income</code> column contains
+        50 missing values.
+    </p>
+</section>
+
+<section id="duplicate">
+    <h2><span class="command-number">14</span> --duplicate</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Counts the number of duplicate rows in the active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --duplicate</div>
+
+    <h3>Example</h3>
+    <pre><code>data --duplicate
+
+Duplicate rows: 15</code></pre>
+
+    <div class="note">
+        A duplicate row is an observation whose values match another
+        row across the columns considered by the duplicate-checking operation.
+    </div>
+</section>
+
+<section id="rmnull">
+    <h2><span class="command-number">15</span> --rmnull</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Removes rows containing missing values from the active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --rmnull</div>
+
+    <h3>Example</h3>
+    <pre><code>data --rmnull</code></pre>
+
+    <h3>How it works</h3>
+    <p>
+        The operation removes observations containing one or more missing
+        values. The active dataset is modified.
+    </p>
+
+    <div class="warning">
+        This operation can reduce the number of observations significantly.
+        Inspect missing values using <code>--null</code> before removing them.
+    </div>
+</section>
+
+<section id="rmduplicate">
+    <h2><span class="command-number">16</span> --rmduplicate</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Removes duplicate rows from the active dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --rmduplicate</div>
+
+    <h3>Example</h3>
+    <pre><code>data --rmduplicate</code></pre>
+
+    <h3>When to use it</h3>
+    <ul>
+        <li>Removing repeated records.</li>
+        <li>Cleaning imported datasets.</li>
+        <li>Preparing data for statistical analysis.</li>
+    </ul>
+
+    <div class="warning">
+        Duplicate removal changes the active dataset. Consider saving a
+        backup before performing this operation.
+    </div>
+</section>
+
+<section id="fillnull">
+    <h2><span class="command-number">17</span> --fillnull</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Replaces missing values using a selected statistical method:
+        mean, median or mode.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --fillnull {mean,median,mode}</div>
+
+    <h3>Options</h3>
+    <table>
+        <tr><th>Option</th><th>Description</th><th>Typical application</th></tr>
+        <tr>
+            <td><code>mean</code></td>
+            <td>Replaces missing values with the arithmetic mean.</td>
+            <td>Numerical variables without severe skew or outlier problems.</td>
+        </tr>
+        <tr>
+            <td><code>median</code></td>
+            <td>Replaces missing values with the median.</td>
+            <td>Numerical variables with skewness or outliers.</td>
+        </tr>
+        <tr>
+            <td><code>mode</code></td>
+            <td>Replaces missing values with the most frequent value.</td>
+            <td>Categorical and discrete variables.</td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code>data --fillnull mean
+data --fillnull median
+data --fillnull mode</code></pre>
+
+    <div class="note">
+        The selected strategy should be appropriate for the variable.
+        Mean imputation is not automatically suitable for every numerical
+        variable, and mode imputation may distort categorical distributions.
+    </div>
+</section>
+
+<!-- 4. MANIPULATION -->
+
+<section id="manipulation">
+    <h2>4. Data Manipulation</h2>
+    <p>
+        Data manipulation commands transform, reorganize and summarize
+        observations to prepare datasets for analysis.
+    </p>
+</section>
+
+<section id="sort">
+    <h2><span class="command-number">18</span> --sort</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Sorts observations according to one or more selected columns.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --sort COLUMN [COLUMN ...] [--descending]</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --sort age
+data --sort income
+data --sort age --descending
+data --sort department salary</code></pre>
+
+    <h3>Options</h3>
+    <table>
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr><td><code>--sort COLUMN</code></td><td>Specifies the column used for sorting.</td></tr>
+        <tr><td><code>--descending</code></td><td>Sorts values in descending order.</td></tr>
+    </table>
+
+    <h3>Sorting order</h3>
+    <table>
+        <tr><th>Order</th><th>Example</th></tr>
+        <tr><td>Ascending</td><td>10, 20, 30, 40, 50</td></tr>
+        <tr><td>Descending</td><td>50, 40, 30, 20, 10</td></tr>
+    </table>
+
+    <div class="note">
+        Sorting is a non-destructive operation in the current design:
+        the resulting sorted DataFrame is an operation result rather
+        than an automatic replacement of the active dataset.
+    </div>
+</section>
+
+<section id="filter">
+    <h2><span class="command-number">19</span> --filter</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Selects observations that satisfy a specified condition.
+        Filtering allows you to work with a subset of the original dataset.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --filter COLUMN [CONDITION] VALUE</div>
+
+    <h3>Available comparison options</h3>
+    <table>
+        <tr><th>Option</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>--gt</code></td><td>Greater than</td><td><code>--gt 25</code></td></tr>
+        <tr><td><code>--lt</code></td><td>Less than</td><td><code>--lt 25</code></td></tr>
+        <tr><td><code>--eq</code></td><td>Equal to</td><td><code>--eq 25</code></td></tr>
+        <tr><td><code>--ne</code></td><td>Not equal to</td><td><code>--ne 25</code></td></tr>
+        <tr><td><code>--ge</code></td><td>Greater than or equal to</td><td><code>--ge 25</code></td></tr>
+        <tr><td><code>--le</code></td><td>Less than or equal to</td><td><code>--le 25</code></td></tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code>data --filter age --gt 25
+data --filter income --lt 100000
+data --filter age --eq 30
+data --filter gender --eq Female
+data --filter credit_score --ge 650
+data --filter age --le 40</code></pre>
+
+    <h3>Understanding the examples</h3>
+    <ul>
+        <li>First command selects observations where age is greater than 25.</li>
+        <li>Second selects observations where income is below 100,000.</li>
+        <li>Third selects observations where age equals 30.</li>
+        <li>Fourth selects observations where gender equals Female.</li>
+        <li>Fifth selects observations where credit score is at least 650.</li>
+        <li>Sixth selects observations where age is at most 40.</li>
+    </ul>
+
+    <div class="note">
+        Filtering is non-destructive in the current design. It produces
+        a filtered result without automatically replacing the active dataset.
+    </div>
+</section>
+
+<section id="group">
+    <h2><span class="command-number">20</span> --group</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Groups observations according to one or more categorical variables
+        and calculates summary statistics for another variable.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --group COLUMN --by COLUMN [AGGREGATION]</div>
+
+    <h3>Command structure</h3>
+    <table>
+        <tr><th>Element</th><th>Description</th></tr>
+        <tr><td><code>--group COLUMN</code></td><td>Specifies the grouping variable.</td></tr>
+        <tr><td><code>--by COLUMN</code></td><td>Specifies the variable to aggregate.</td></tr>
+        <tr><td><code>-mean</code></td><td>Calculates the mean.</td></tr>
+        <tr><td><code>-mode</code></td><td>Calculates the mode.</td></tr>
+        <tr><td><code>-med</code></td><td>Calculates the median.</td></tr>
+        <tr><td><code>-sum</code></td><td>Calculates the sum.</td></tr>
+        <tr><td><code>-counts</code></td><td>Counts observations in each group.</td></tr>
+    </table>
+
+    <h3>Aggregation options</h3>
+
+    <h4>1. -mean</h4>
+    <p>Calculates the arithmetic average for each group.</p>
+    <pre><code>data --group department --by salary -mean</code></pre>
+
+    <h4>2. -mode</h4>
+    <p>Returns the most frequently occurring value for each group.</p>
+    <pre><code>data --group department --by job_role -mode</code></pre>
+
+    <h4>3. -med</h4>
+    <p>Calculates the median for each group.</p>
+    <pre><code>data --group region --by income -med</code></pre>
+
+    <h4>4. -sum</h4>
+    <p>Calculates the total for each group.</p>
+    <pre><code>data --group region --by sales -sum</code></pre>
+
+    <h4>5. -counts</h4>
+    <p>Counts the number of observations in each group.</p>
+    <pre><code>data --group department --by employee_id -counts</code></pre>
+
+    <div class="note">
+        Grouping produces a summarized result. The selected aggregation
+        must be appropriate for the variable being summarized.
+    </div>
+</section>
+
+<section id="value-counts">
+    <h2><span class="command-number">21</span> --value-counts</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Calculates the frequency of each unique value in a specified column.
+        It is particularly useful for understanding categorical variables.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --value-counts COLUMN</div>
+
+    <h3>Examples</h3>
+    <pre><code>data --value-counts gender
+data --value-counts region
+data --value-counts customer_segment</code></pre>
+
+    <h3>Example output</h3>
+    <pre><code>gender       count
+Male           520
+Female         460
+Other           20</code></pre>
+
+    <h3>Applications</h3>
+    <ul>
+        <li>Examining categorical distributions.</li>
+        <li>Identifying the most common categories.</li>
+        <li>Checking class imbalance in classification datasets.</li>
+        <li>Understanding the composition of customer segments.</li>
+    </ul>
+</section>
+
+<section id="reset-index">
+    <h2><span class="command-number">22</span> --reset-index</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Resets the index of the active DataFrame to the default integer
+        index, starting from zero.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --reset-index</div>
+
+    <h3>Example</h3>
+    <pre><code>data --reset-index</code></pre>
+
+    <h3>When to use it</h3>
+    <ul>
+        <li>After filtering or removing observations.</li>
+        <li>After grouping and aggregation.</li>
+        <li>When you want a fresh sequential index.</li>
+    </ul>
+
+    <div class="warning">
+        The current command resets the active DataFrame index.
+        Depending on the implementation, the previous index may be
+        discarded rather than preserved as a new column.
+    </div>
+</section>
+
+<!-- 5. STATISTICAL ANALYSIS -->
+
+<section id="statistics">
+    <h2>5. Statistical Analysis</h2>
+    <p>
+        Statistical analysis commands provide tools for examining
+        relationships and patterns among variables.
+    </p>
+</section>
+
+<section id="correlation">
+    <h2><span class="command-number">23</span> --correlation</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Generates a correlation matrix showing the strength and direction
+        of relationships between numerical variables.
+    </p>
+
+    <h3>Syntax</h3>
+    <div class="syntax">data --correlation [--corr-method METHOD]</div>
+
+    <h3>Correlation methods</h3>
+    <table>
+        <tr><th>Method</th><th>Description</th></tr>
+        <tr>
+            <td><code>pearson</code></td>
+            <td>Measures linear association between numerical variables.</td>
+        </tr>
+        <tr>
+            <td><code>spearman</code></td>
+            <td>Measures monotonic association using ranked values.</td>
+        </tr>
+        <tr>
+            <td><code>kendall</code></td>
+            <td>Measures ordinal association using concordant and discordant pairs.</td>
+        </tr>
+    </table>
+
+    <h3>Examples</h3>
+    <pre><code>data --correlation
+data --correlation --corr-method pearson
+data --correlation --corr-method spearman
+data --correlation --corr-method kendall</code></pre>
+
+    <h3>Interpreting correlation coefficients</h3>
+    <table>
+        <tr><th>Coefficient</th><th>Interpretation</th></tr>
+        <tr><td>+1</td><td>Perfect positive association.</td></tr>
+        <tr><td>0</td><td>No measured correlation.</td></tr>
+        <tr><td>-1</td><td>Perfect negative association.</td></tr>
+    </table>
+
+    <div class="warning">
+        Correlation does not establish causation. A strong correlation
+        between two variables does not prove that one causes the other.
+    </div>
+</section>
+
+<!-- 6. SAVING RESULTS -->
+
+<section id="saving-results">
+    <h2>6. Saving Operation Results</h2>
+    <p>
+        OWLIX supports saving the output of supported operations using
+        the <code>--save</code> option. This allows you to export
+        transformed data without necessarily replacing the active dataset.
+    </p>
+</section>
+
+<section id="save-results">
+    <h2>Using --save with Data Operations</h2>
+
+    <h3>Purpose</h3>
+    <p>
+        Combines a supported data operation with a destination filename
+        so that the resulting DataFrame is saved directly.
+    </p>
+
+    <h3>Examples</h3>
+    <pre><code># Sort and save
+data --sort age --descending --save sorted.csv
+
+# Filter and save
+data --filter age --gt 25 --save filtered.csv
+
+# Group and save
+data --group department --by salary -mean --save grouped.csv
+
+# Sample and save
+data --sample 100 --save sample.csv
+
+# Remove missing values and save
+data --rmnull --save cleaned.csv</code></pre>
+
+    <h3>Important distinction</h3>
+    <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr>
+            <td><code>data --save backup.csv</code></td>
+            <td>Saves the active dataset.</td>
+        </tr>
+        <tr>
+            <td><code>data --sort age --save sorted.csv</code></td>
+            <td>Saves the sorted operation result.</td>
+        </tr>
+        <tr>
+            <td><code>data --filter age --gt 25 --save filtered.csv</code></td>
+            <td>Saves the filtered operation result.</td>
+        </tr>
+    </table>
+
+    <div class="tip">
+        A useful research workflow is to preserve the original dataset
+        and save cleaned or transformed outputs as separate files.
+    </div>
+
+    <div class="warning">
+        The <code>--save</code> option only works with operations for which
+        result-saving has been implemented. Do not assume it can be
+        appended to every command.
+    </div>
+</section>
+
+<!-- 7. WORKFLOW -->
+
+<section id="workflow">
+    <h2>7. Practical Data Analysis Workflow</h2>
+
+    <p>
+        The following example demonstrates how a researcher might use
+        OWLIX to inspect, clean, transform and save a customer dataset.
+    </p>
+
+    <h3>Step 1: Load the dataset</h3>
+    <pre><code>data --load customers.csv</code></pre>
+
+    <h3>Step 2: Inspect its structure</h3>
+    <pre><code>data --shape
+data --columns
+data --dtypes
+data --info</code></pre>
+
+    <h3>Step 3: Inspect observations and variables</h3>
+    <pre><code>data --head 10
+data --tail 10
+data --column age
+data --sample 20</code></pre>
+
+    <h3>Step 4: Examine data quality</h3>
+    <pre><code>data --null
+data --duplicate
+data --describe
+data --describeall</code></pre>
+
+    <h3>Step 5: Clean the dataset</h3>
+    <pre><code>data --fillnull median
+data --rmduplicate
+data --null</code></pre>
+
+    <h3>Step 6: Transform the dataset</h3>
+    <pre><code>data --sort age --descending
+data --filter income --gt 50000
+data --value-counts gender
+data --group region --by income -mean</code></pre>
+
+    <h3>Step 7: Perform statistical analysis</h3>
+    <pre><code>data --correlation
+data --correlation --corr-method spearman</code></pre>
+
+    <h3>Step 8: Save the results</h3>
+    <pre><code>data --save customers_cleaned.csv
+data --sort income --descending --save income_sorted.csv</code></pre>
+
+    <div class="note">
+        The examples demonstrate individual commands and typical workflows.
+        Execute them according to the current OWLIX command parser and
+        dispatch implementation.
+    </div>
+</section>
+
+<section id="summary">
+    <h2>8. Command Summary</h2>
+
+    <table>
+        <tr><th>Category</th><th>Command</th><th>Function</th></tr>
+        <tr><td>Loading</td><td><code>--load</code></td><td>Load dataset</td></tr>
+        <tr><td>Saving</td><td><code>--save</code></td><td>Save dataset or supported result</td></tr>
+        <tr><td>Inspection</td><td><code>--shape</code></td><td>Dataset dimensions</td></tr>
+        <tr><td>Inspection</td><td><code>--columns</code></td><td>All column names</td></tr>
+        <tr><td>Inspection</td><td><code>--dtypes</code></td><td>Column data types</td></tr>
+        <tr><td>Inspection</td><td><code>--info</code></td><td>Dataset information</td></tr>
+        <tr><td>Inspection</td><td><code>--describe</code></td><td>Numerical descriptive statistics</td></tr>
+        <tr><td>Inspection</td><td><code>--describeall</code></td><td>All-column descriptive statistics</td></tr>
+        <tr><td>Inspection</td><td><code>--head</code></td><td>First observations</td></tr>
+        <tr><td>Inspection</td><td><code>--tail</code></td><td>Last observations</td></tr>
+        <tr><td>Inspection</td><td><code>--sample</code></td><td>Random sample</td></tr>
+        <tr><td>Inspection</td><td><code>--column</code></td><td>Inspect one column</td></tr>
+        <tr><td>Cleaning</td><td><code>--null</code></td><td>Count missing values</td></tr>
+        <tr><td>Cleaning</td><td><code>--duplicate</code></td><td>Count duplicate rows</td></tr>
+        <tr><td>Cleaning</td><td><code>--rmnull</code></td><td>Remove missing-value rows</td></tr>
+        <tr><td>Cleaning</td><td><code>--rmduplicate</code></td><td>Remove duplicate rows</td></tr>
+        <tr><td>Cleaning</td><td><code>--fillnull</code></td><td>Impute missing values</td></tr>
+        <tr><td>Manipulation</td><td><code>--sort</code></td><td>Sort observations</td></tr>
+        <tr><td>Manipulation</td><td><code>--filter</code></td><td>Filter observations</td></tr>
+        <tr><td>Manipulation</td><td><code>--group</code></td><td>Group and aggregate observations</td></tr>
+        <tr><td>Manipulation</td><td><code>--value-counts</code></td><td>Frequency distribution</td></tr>
+        <tr><td>Manipulation</td><td><code>--reset-index</code></td><td>Reset DataFrame index</td></tr>
+        <tr><td>Statistics</td><td><code>--correlation</code></td><td>Correlation matrix</td></tr>
+    </table>
+</section>
+
+
+<!-- 8. DATA SESSION MANAGEMENT -->
+
+<section id="session-management">
+    <h2>8. Data Session Management</h2>
+
+    <p>
+        OWLIX Data Session Management provides tools for monitoring and
+        managing datasets, tracking operation results and understanding
+        the current state of the data environment.
+    </p>
+
+    <p>
+        Unlike ordinary DataFrame commands, session management commands
+        focus on the overall working environment rather than performing
+        direct transformations on individual columns or observations.
+    </p>
+
+    <h3>What Session Management Provides</h3>
+
+    <ul>
+        <li>Monitoring the currently active dataset.</li>
+        <li>Viewing all datasets registered in the current session.</li>
+        <li>Inspecting the most recent operation result.</li>
+        <li>Viewing metadata about completed operations.</li>
+        <li>Tracking the state of the OWLIX data environment.</li>
+    </ul>
+
+    <div class="note">
+        Session management commands do not replace the ordinary dataset
+        inspection commands. They provide an overview of the data session
+        and its registered objects.
+    </div>
+</section>
+
+<section id="session">
+    <h2><span class="command-number">24</span> --session</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        Displays an overview of the current OWLIX data session.
+        It provides a summary of the datasets and operation results
+        available in the current working environment.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">data --session</div>
+
+    <h3>Example</h3>
+
+    <pre><code>data --session
+
+OWLIX DATA SESSION
+
+Registered datasets: 3
+Active dataset: customers
+Active dataset shape: (1000, 8)
+
+Last operation: sort
+Last result available: Yes
+
+Session status: Active</code></pre>
+
+    <h3>Information displayed</h3>
+
+    <table>
+        <tr>
+            <th>Information</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Registered datasets</td>
+            <td>Total number of datasets stored in the current session.</td>
+        </tr>
+        <tr>
+            <td>Active dataset</td>
+            <td>Name of the dataset currently selected for operations.</td>
+        </tr>
+        <tr>
+            <td>Active dataset shape</td>
+            <td>Number of rows and columns in the active dataset.</td>
+        </tr>
+        <tr>
+            <td>Last operation</td>
+            <td>The most recently recorded data operation.</td>
+        </tr>
+        <tr>
+            <td>Last result available</td>
+            <td>Indicates whether an operation result is available.</td>
+        </tr>
+    </table>
+
+    <h3>When to use it</h3>
+
+    <ul>
+        <li>At the beginning of a data analysis session.</li>
+        <li>When checking which datasets are available.</li>
+        <li>When monitoring the state of an ongoing analysis.</li>
+    </ul>
+</section>
+
+<section id="active">
+    <h2><span class="command-number">25</span> --active</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        Displays information about the currently active dataset.
+        It provides a quick overview of the dataset selected for
+        subsequent OWLIX data operations.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">data --active</div>
+
+    <h3>Example</h3>
+
+    <pre><code>data --active
+
+ACTIVE DATASET
+
+Name: customers
+Rows: 1000
+Columns: 8
+Shape: (1000, 8)
+
+Columns:
+customer_id
+age
+gender
+income
+location
+purchase
+credit_score
+segment
+
+First five observations:
+...</code></pre>
+
+    <h3>Information displayed</h3>
+
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>Name assigned to the active dataset.</td>
+        </tr>
+        <tr>
+            <td>Rows</td>
+            <td>Number of observations.</td>
+        </tr>
+        <tr>
+            <td>Columns</td>
+            <td>Number of variables.</td>
+        </tr>
+        <tr>
+            <td>Shape</td>
+            <td>Dataset dimensions.</td>
+        </tr>
+        <tr>
+            <td>Column names</td>
+            <td>Names of the variables in the dataset.</td>
+        </tr>
+        <tr>
+            <td>First five observations</td>
+            <td>A preview of the dataset contents.</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        The active dataset is the dataset that OWLIX uses as the default
+        source for commands that require a DataFrame.
+    </div>
+</section>
+
+<section id="registry">
+    <h2><span class="command-number">26</span> --registry</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        Displays all datasets registered in the current OWLIX session.
+        It helps users identify datasets that have been loaded and stored
+        in the session context.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">data --registry</div>
+
+    <h3>Example</h3>
+
+    <pre><code>data --registry
+
+OWLIX DATA REGISTRY
+
+Name             Rows       Columns       Status
+customers        1000       8              ACTIVE
+sales             5000      6              REGISTERED
+employees          250      5              REGISTERED</code></pre>
+
+    <h3>Information displayed</h3>
+
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>Registered dataset name.</td>
+        </tr>
+        <tr>
+            <td>Rows</td>
+            <td>Number of observations.</td>
+        </tr>
+        <tr>
+            <td>Columns</td>
+            <td>Number of variables.</td>
+        </tr>
+        <tr>
+            <td>Status</td>
+            <td>Indicates whether the dataset is active or registered.</td>
+        </tr>
+    </table>
+
+    <h3>When to use it</h3>
+
+    <ul>
+        <li>When working with multiple datasets.</li>
+        <li>When checking which datasets are currently available.</li>
+        <li>When identifying the active dataset among registered datasets.</li>
+    </ul>
+</section>
+
+<section id="last-result">
+    <h2><span class="command-number">27</span> --last-result</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        Displays the result produced by the most recent supported data
+        operation in the current session.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">data --last-result</div>
+
+    <h3>Example</h3>
+
+    <pre><code>data --sort age --descending
+
+data --last-result
+
+customer_id    age    income
+1005           65     95000
+1008           61     87000
+1012           59     91000
+...</code></pre>
+
+    <h3>How it works</h3>
+
+    <p>
+        Whenever a supported operation produces a result, OWLIX can
+        retain that result in the session context. The
+        <code>--last-result</code> command retrieves the stored output.
+    </p>
+
+    <div class="warning">
+        Each new supported operation result replaces the previously
+        recorded last result. If you need to preserve an earlier result,
+        save it before executing another operation.
+    </div>
+</section>
+
+<section id="result-info">
+    <h2><span class="command-number">28</span> --result-info</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        Displays metadata associated with the most recently recorded
+        operation result. Unlike <code>--last-result</code>, this command
+        focuses on information about the result rather than displaying
+        the result's DataFrame contents.
+    </p>
+
+    <h3>Syntax</h3>
+
+    <div class="syntax">data --result-info</div>
+
+    <h3>Example</h3>
+
+    <pre><code>data --result-info
+
+LAST RESULT INFORMATION
+
+Operation: sort
+Description: Sorted dataset by age
+Source dataset: customers
+
+Rows: 1000
+Columns: 8
+Shape: (1000, 8)
+
+Timestamp: 2026-12-03 14:30:00</code></pre>
+
+    <h3>Metadata fields</h3>
+
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>operation</td>
+            <td>Name of the operation that produced the result.</td>
+        </tr>
+        <tr>
+            <td>description</td>
+            <td>Short explanation of the operation.</td>
+        </tr>
+        <tr>
+            <td>source_dataset</td>
+            <td>Name of the dataset used as the operation's source.</td>
+        </tr>
+        <tr>
+            <td>rows</td>
+            <td>Number of rows in the resulting DataFrame.</td>
+        </tr>
+        <tr>
+            <td>columns</td>
+            <td>Number of columns in the resulting DataFrame.</td>
+        </tr>
+        <tr>
+            <td>shape</td>
+            <td>Dimensions of the result.</td>
+        </tr>
+        <tr>
+            <td>timestamp</td>
+            <td>Time when the result metadata was recorded.</td>
+        </tr>
+    </table>
+
+    <div class="tip">
+        Use <code>--last-result</code> when you want to inspect the
+        actual output. Use <code>--result-info</code> when you want
+        to understand how that output was produced.
+    </div>
+</section>
+
+<section id="result-tracking">
+    <h2>Automatic Operation Result Tracking</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        OWLIX can automatically record the output of supported data
+        operations. This makes it possible to retrieve the most recent
+        result without repeating the operation.
+    </p>
+
+    <h3>Examples of supported operations</h3>
+
+    <table>
+        <tr>
+            <th>Operation</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Sorting</td>
+            <td><code>data --sort age</code></td>
+        </tr>
+        <tr>
+            <td>Filtering</td>
+            <td><code>data --filter age --gt 25</code></td>
+        </tr>
+        <tr>
+            <td>Grouping</td>
+            <td><code>data --group region --by income -mean</code></td>
+        </tr>
+        <tr>
+            <td>Value counts</td>
+            <td><code>data --value-counts gender</code></td>
+        </tr>
+        <tr>
+            <td>Sampling</td>
+            <td><code>data --sample 20</code></td>
+        </tr>
+        <tr>
+            <td>Head</td>
+            <td><code>data --head 10</code></td>
+        </tr>
+        <tr>
+            <td>Tail</td>
+            <td><code>data --tail 10</code></td>
+        </tr>
+        <tr>
+            <td>Descriptive statistics</td>
+            <td><code>data --describe</code></td>
+        </tr>
+        <tr>
+            <td>Correlation</td>
+            <td><code>data --correlation</code></td>
+        </tr>
+        <tr>
+            <td>Cleaning</td>
+            <td><code>data --rmnull</code></td>
+        </tr>
+    </table>
+
+    <h3>Understanding result replacement</h3>
+
+    <p>
+        The session maintains one latest-result record. When another
+        supported operation completes, the new result becomes the
+        latest result.
+    </p>
+
+    <pre><code>data --sort age
+data --last-result
+
+data --filter income --gt 50000
+data --last-result
+
+# The latest result is now the filtered result.</code></pre>
+
+    <div class="warning">
+        Result tracking is not the same as maintaining a complete history
+        of every DataFrame transformation. The last-result record represents
+        the latest supported operation only.
+    </div>
+</section>
+
+<section id="session-saving">
+    <h2>Saving Operation Results</h2>
+
+    <h3>Purpose</h3>
+
+    <p>
+        OWLIX allows users to save the result of supported operations
+        directly to a file. This is particularly useful when working
+        with temporary operation results that should not replace
+        the active dataset.
+    </p>
+
+    <h3>Examples</h3>
+
+    <pre><code># Sort and save the result
+data --sort age --descending --save sorted_customers.csv
+
+# Filter and save the result
+data --filter age --gt 25 --save eligible_customers.csv
+
+# Group and save the result
+data --group region --by income -mean --save regional_income.csv
+
+# Save the active dataset independently
+data --save customers_backup.csv</code></pre>
+
+    <h3>Important distinction</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>What it saves</th>
+        </tr>
+        <tr>
+            <td><code>data --save backup.csv</code></td>
+            <td>The active dataset.</td>
+        </tr>
+        <tr>
+            <td><code>data --sort age --save sorted.csv</code></td>
+            <td>The sorted operation result.</td>
+        </tr>
+        <tr>
+            <td><code>data --filter age --gt 25 --save filtered.csv</code></td>
+            <td>The filtered operation result.</td>
+        </tr>
+    </table>
+
+    <div class="tip">
+        Save important results before executing another operation if
+        you want to preserve them independently of the latest-result
+        tracking mechanism.
+    </div>
+</section>
+
+<section>
+    <h2>Session Management Workflow</h2>
+
+    <p>
+        The following example demonstrates a typical workflow involving
+        dataset loading, inspection, transformation and session monitoring.
+    </p>
+
+    <pre><code># Load a dataset
+data --load customers.csv
+
+# Check the session
+data --session
+
+# Inspect the active dataset
+data --active
+
+# View all registered datasets
+data --registry
+
+# Perform an operation
+data --sort age --descending
+
+# Retrieve the operation result
+data --last-result
+
+# Inspect its metadata
+data --result-info
+
+# Save the result
+data --sort age --descending --save sorted_customers.csv
+
+# Check the session again
+data --session</code></pre>
+</section>
+
+
+<section>
+    <h2>Final Notes</h2>
+
+    <p>
+        The OWLIX Data module is intended to provide a consistent
+        command-line environment for routine data science and statistical
+        computing tasks.
+    </p>
+
+    <p>
+        Users should understand the distinction between inspection,
+        transformation and destructive cleaning operations. Inspection
+        commands examine the dataset, transformation commands produce
+        derived results, and cleaning commands may modify the active dataset.
+    </p>
+
+    <div class="tip">
+        <strong>Recommended practice:</strong> Inspect your dataset first,
+        understand its data types and quality, perform cleaning carefully,
+        and save important outputs separately.
+    </div>
+
+    <a class="back-top" href="#top">↑ Back to top</a>
+</section>
+
+</main>
+</div>
+
+<footer>
+    <strong>OWLIX Computational Ecosystem</strong>
+    <p>Data Commands Reference Manual</p>
+    <p>Designed for statistical computing, data science and research workflows.</p>
+</footer>
+
+</body>
+</html>
