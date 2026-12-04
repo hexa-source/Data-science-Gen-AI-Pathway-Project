@@ -1,32 +1,40 @@
 
 import uvicorn
 from fastapi import FastAPI, Query, Depends
-from Deliverable3.backend.schemas import feature
-from Deliverable3.backend.schemas import outlet
-from Deliverable3.backend.predictor import predict_news
+from Final_project.api.schemas import feature
+from Final_project.api.schemas import outlet
+from Final_project.api.predictor import classify_feedback
 from sqlalchemy.orm import Session
-from Deliverable3.database.model import News_text
-from Deliverable3.database.database import engine, Base, get_db 
+from Final_project.database.model import Feedback_text
+from Final_project.database.database import engine, Base, get_db 
 
 Base.metadata.create_all(bind = engine)
 
-app = FastAPI(title = "Fake News Detection System API", version = "2.0")
+app = FastAPI(title = "Student Feedback Dashboard", version = "1.0")
 
+@app.get("/")
+async def root():
+    return {"message": "Welcome to the Student Feedback Dashboard API!"}
 
 @app.post("/classify")
-async def classify(News_code: int, Station: str, features: feature, db:Session = Depends(get_db)):
-    prediction = predict_news(features.model_dump())
+async def classify(payload: outlet, db:Session = Depends(get_db)):
+    prediction = classify_feedback(payload.model_dump(exclude={"course_code", "season", "rating"}))
     segment = prediction["Prediction"]
-    new_feature = News_text(News_code = News_code,
-                            Station = Station,
-                            clean_text = features.clean_text,
+    text_feature = Feedback_text(course_code = payload.course_code,
+                            season = payload.season,
+                            rating = payload.rating,
+                            clean_feedback = payload.clean_feedback,
                             
-                            prediction = segment)
+                            label = segment)
 
-    db.add(new_feature)
+    db.add(text_feature)
     db.commit()
-    db.refresh(new_feature)
+    db.refresh(text_feature)
 
-    return prediction
+    return {"label": segment}
+
+
+
+
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000)

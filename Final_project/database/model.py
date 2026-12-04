@@ -1,10 +1,12 @@
 
 from sqlalchemy import Column, Integer, String, Float, Date
-from Deliverable3.database.database import Base
+from Final_project.database.database import Base
 
-class News_text(Base):
-    __tablename__ = "News"
-    News_code = Column(Integer, primary_key=True, index = True)
-    Station = Column(String)
-    clean_text = Column(String)
-    prediction = Column(String)
+class Feedback_text(Base):
+    __tablename__ = "student_feedback"
+    comment_id = Column(Integer, primary_key=True, index = True, autoincrement=True)
+    course_code = Column(String)
+    season = Column(String)
+    rating = Column(Integer)
+    clean_feedback = Column(String)
+    label = Column(String)

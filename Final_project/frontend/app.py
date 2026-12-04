@@ -15,19 +15,22 @@ import os
 import gradio as gr
 import requests
 
-# Where your FastAPI /predict endpoint lives. Override with: set API_URL=http://host:port/guess
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/guess")
+# Where your FastAPI /predict endpoint lives. Override with: set API_URL=http://host:port/classify
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/classify")
 
 
-def classify(raw_text: str) -> str:
-    raw_text = (raw_text or "").strip()
-    if not raw_text:
+def classify(course_code, season, rating, clean_feedback):
+    clean_feedback = (clean_feedback or "").strip()
+    if not clean_feedback:
         return "Please enter a feedback."
 
     try:
-        res = requests.post(API_URL, json={"Feedback": raw_text}, timeout=30)
+        res = requests.post(API_URL, json={"course_code":course_code,
+                                           "season":season,
+                                           "rating":rating,
+                                           "clean_feedback": clean_feedback}, timeout=30)
         res.raise_for_status()
-        return str(res.json()["True Theme"])
+        return str(res.json()["label"])
     except requests.exceptions.ConnectionError:
         return f"Cannot reach the API at {API_URL}. Is the FastAPI server running?"
     except requests.exceptions.HTTPError:
@@ -40,11 +43,16 @@ def classify(raw_text: str) -> str:
 
 demo = gr.Interface(
     fn=classify,
-    inputs=gr.Textbox(label="raw_text", placeholder="e.g. Overall, I would like to understand why I lost marks on the final project!! Please consider this."),
-    outputs=gr.Textbox(label="True Theme", info= "Prediction is subject to further research/training as feedback dataset increases"),
-    title="Student Feedback Topic Modeling",
+    inputs=[
+        gr.Textbox(label="Course Code", placeholder="Enter course code"),
+        gr.Dropdown(choices=["Fall", "Spring", "Summer"], label="Season"),
+        gr.Slider(minimum=1, maximum=5, step=1, value=3, label= "Rating(1 = Poor, 5 = Excellent)"),
+        gr.Textbox(label="Feedback", placeholder="Enter feedback...")
+        
+        ],
+    outputs=gr.Textbox(label="Theme", info= "Prediction is subject to further research/training as feedback dataset increases"),
+    title="Student Feedback Topic Modelling",
     description="Type your feedback and the model (served by FastAPI) output the true theme of the feedback.",
-    examples=["Overall, I would like to understand why I lost marks on the final project!! Please consider this."],
     flagging_mode="never",
 )
 

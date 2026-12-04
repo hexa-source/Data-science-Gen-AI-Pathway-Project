@@ -28,7 +28,7 @@ conn.close()
 
 """Connect python with database"""
 conn = psycopg2.connect(
-    database="test_db",
+    database="student_feedback_db",
     user = "john",
     password = "john1",
     port = 5432
@@ -37,13 +37,13 @@ conn = psycopg2.connect(
 """Let create table"""
 cur = conn.cursor()
 cur.execute(
-    """CREATE TABLE feedback_db(
+    """CREATE TABLE student_feedback(
     comment_id SERIAL PRIMARY KEY,
-    course_code VARCHAR (50) UNIQUE NOT NULL,
-    season VARCHAR (100) UNIQUE NOT NULL,
-    rating INTEGER UNIQUE NOT NULL),
-    raw_text VARCHAR (1000) UNIQUE NOT NULL,
-    true_theme VARCHAR (100) UNIQUE NOT NULL;"""
+    course_code VARCHAR (50) NOT NULL,
+    season VARCHAR (100) NOT NULL,
+    rating INTEGER NOT NULL,
+    clean_feedback VARCHAR (1000) NOT NULL,
+    label VARCHAR (100) NOT NULL);"""
 )
 
 conn.commit()

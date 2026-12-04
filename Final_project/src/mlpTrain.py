@@ -14,16 +14,20 @@ import matplotlib.pyplot as plt
 # import local dependencies
 
 from Final_project.src.encoder import Encoder, get_token
-from Final_project.src.dataprep import load_data, cat_feat
+from Final_project.src.dataprep import load_data, load_data_clean
 from Final_project.src.utils import TextDataset, save_artifact, load_artifact
 from Final_project.src.train_test_split import split
+from Final_project.src.preprocessor import preprocessor
 
-data = "data/feedback_prep.csv"
+data = "data/feedback.csv"
 def main():
 
     # load the data
-    df = load_data(data)
-    X_train, X_test, y_train, y_test = split(df, random_state=42)
+    df, label = load_data_clean(data)
+    df["clean_feedback"] = preprocessor(df["feedback"])
+    X = df[["clean_feedback"]]
+    X_train, X_test, y_train, y_test = split(X, label, random_state=42)
+    cat_feat = "clean_feedback"
     vectorizer = ColumnTransformer(transformers = [("text", Encoder(method="tfidf"), cat_feat)])
     pipeline = Pipeline(steps = [
         ("transformer", vectorizer),
@@ -46,10 +50,10 @@ def main():
     report = classification_report(y_test, y_pred)
     print(f"Classification report::: {report}")
     confusion = confusion_matrix(y_test, y_pred)
-    plt.figure(figsize=(5,5))
-    sns.heatmap(tr_confusion, annot = True, cmap = "viridis")
-    sns.heatmap(confusion, annot = True, cmap = "viridis")
-    plt.show()
+    # plt.figure(figsize=(5,5))
+    # sns.heatmap(tr_confusion, annot = True, cmap = "viridis")
+    # sns.heatmap(confusion, annot = True, cmap = "viridis")
+    # plt.show()
 
 
     return {
@@ -63,7 +67,7 @@ def main():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train the customer data")
     parser.add_argument("--data", required=False, help="Path to raw customer CSV")
-    parser.add_argument("--out", default="artifacts/model__mlp1.pkl",
+    parser.add_argument("--out", default="artifacts/feedback_model_mlp.pkl",
                          help="Where to save the trained model")
     args = parser.parse_args()
 

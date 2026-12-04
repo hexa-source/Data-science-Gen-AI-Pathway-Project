@@ -176,16 +176,15 @@ def pipeline(text: str, method: str = "lemmatize", spelling_correction: bool = F
     return text
 
 
-def preprocessor():
-    df = load_data(Parser()["root"])
-    df["clean_text"] = df["text_raw"].apply(lambda t: pipeline(t, method= "lemmatize", spelling_correction=False,
+def preprocessor(input):
+    
+    clean = input.apply(lambda t: pipeline(t, method= "lemmatize", spelling_correction=False,
                                                      ticon_method="convert", oji_method="convert"))
-    df = df[df["clean_text"] != ""].reset_index(drop=True)
-    df = df.drop(columns=["text_raw"])
+    clean = clean.reset_index(drop=True)
+    
     print("Text processing completed successfuly...")
-    print(df)
-    df.to_csv("data/feedback_prep.csv", index = False)
-    return df
+    # clean.to_csv("data/feedback_prep.csv", index = False)
+    return clean
 
 
 if __name__ == "__main__":

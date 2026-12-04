@@ -2,12 +2,15 @@
 
 
 from pydantic import BaseModel, Field
+from typing import Literal
 
 
 class feature(BaseModel):
-    clean_text: str = Field(...)
+    clean_feedback: str = Field(...)
 
 
 class outlet(BaseModel):
-    Station: str
-    features: feature
+    course_code: str
+    season: Literal["Spring", "Summer", "Fall"]
+    rating: int = Field(..., ge=1, le=5)
+    clean_feedback: str = Field(...)
