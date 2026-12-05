@@ -8,5 +8,6 @@ data/
 Deliverable4/
 Deliverable5/
 Deliverable2/MLSigmoid.py
-Final_project/database/
+Final_project/database/create_db.py
+Final_project/database/database.py
 psql/
